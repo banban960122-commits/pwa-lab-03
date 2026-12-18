@@ -1,0 +1,387 @@
+{
+  "base": "http://127.0.0.1:8000",
+  "started_at": "2026-12-18 21:52:58",
+  "checks": {
+    "① SW 注册与激活": {
+      "scope": "http://127.0.0.1:8000/app/",
+      "state": "activated",
+      "controller": true
+    },
+    "① qisi-app-v6 缓存清单": {
+      "keys": [
+        "qisi-app-v6"
+      ],
+      "counts": {
+        "qisi-app-v6": 7
+      }
+    },
+    "① Manifest": {
+      "name": "启思 · 个人学习智能体",
+      "short_name": "启思",
+      "start_url": "/app/",
+      "scope": "/app/",
+      "display": "standalone",
+      "icons": 4
+    },
+    "① API_BASE 规则": {
+      "location.port": "8000",
+      "API_BASE": "''（同源相对路径）"
+    },
+    "② 断网刷新壳可用": {
+      "header_含启思": true,
+      "三栏数": 3,
+      "提示条": "⚠ 无法连接后端服务\n，请确认已启动 uvicorn（/api/* 不做缓存，断网时数据不可用；应用壳仍可用）\n重试",
+      "SW接管": true
+    },
+    "③ 断网提交答案入队": {
+      "quiz.index": 0,
+      "answer": 1,
+      "队列条数": 1,
+      "队列项": {
+        "client_id": "u_1001_1797601983276_zqzci5",
+        "learner_id": "u_1001",
+        "node_id": "convergence_test",
+        "index": 0,
+        "answer": 1,
+        "ts": 1797601983276,
+        "status": "pending",
+        "attempts": 0
+      },
+      "反馈": "⚠ 已离线保存，联网后自动同步",
+      "角标": "待同步 1 条",
+      "服务端事件数": "0 → 0（未变）"
+    },
+    "④ 恢复网络自动同步": {
+      "队列清空": true,
+      "耗时ms": 408,
+      "toast": "离线答案同步：成功 1 条（触发：online 事件）",
+      "事件数": "0 → 1（+1）",
+      "掌握度": 0.454,
+      "去重键": 1
+    },
+    "⑤ 同 client_id 幂等重放": {
+      "client_id": "u_1001_1797601983276_zqzci5",
+      "duplicate": true,
+      "事件数": "1 → 1（不增加）",
+      "cached": true
+    },
+    "⑥ 同步实测第1次": {
+      "第几次": 1,
+      "入队条数": 1,
+      "恢复方式": "取消 Offline（online 事件）",
+      "同步成功条数": 1,
+      "同步失败/保留条数": 0,
+      "事件数": "1 → 2",
+      "duplicate": true
+    },
+    "⑥ 同步实测第2次": {
+      "第几次": 2,
+      "入队条数": 1,
+      "恢复方式": "点角标手动补发",
+      "同步成功条数": 1,
+      "同步失败/保留条数": 0,
+      "事件数": "2 → 3",
+      "duplicate": true
+    },
+    "⑥ 同步实测第3次": {
+      "第几次": 3,
+      "入队条数": 1,
+      "恢复方式": "刷新页面（加载时补发）",
+      "同步成功条数": 1,
+      "同步失败/保留条数": 0,
+      "事件数": "3 → 4",
+      "duplicate": true
+    },
+    "⑦ 4xx 冲突/失败策略 A": {
+      "请求": "node_id=no_such_node",
+      "status": 404,
+      "detail": "未知知识点",
+      "前端处理": "isRetryable=false → 标 failed 保留，不无限重试"
+    },
+    "⑧ 重新构建（CACHE=v7）": {
+      "exit": 0,
+      "out": [
+        "[build] js  = assets/index-bf59ad9d.js 21849 bytes",
+        "[build] css = assets/index-3d4ad16f.css 5128 bytes",
+        "[build] public/sw.js === frontend/sw.js : true"
+      ]
+    },
+    "⑧ 升级缓存版本后刷新": {
+      "caches.keys": [
+        "qisi-app-v7"
+      ],
+      "条目数": {
+        "qisi-app-v7": 7
+      },
+      "旧缓存已清": true,
+      "SW": {
+        "scope": "http://127.0.0.1:8000/app/",
+        "state": "activated",
+        "controller": true
+      },
+      "从刷新到新版本耗时ms": 3483,
+      "controllerchange 自动 reload": true,
+      "console": [
+        "[PWA] SW registered, scope = http://127.0.0.1:8000/app/",
+        "[PWA] controllerchange → location.reload()",
+        "[PWA] SW registered, scope = http://127.0.0.1:8000/app/"
+      ]
+    },
+    "⑨ 注销 SW 后访问": {
+      "联网功能正常": true,
+      "重新注册": {
+        "scope": "http://127.0.0.1:8000/app/",
+        "state": "activated",
+        "controller": true
+      },
+      "controller": true
+    }
+  },
+  "cache_snapshots": {
+    "v6_online": {
+      "keys": [
+        "qisi-app-v6"
+      ],
+      "entries": {
+        "qisi-app-v6": [
+          "/app/manifest.webmanifest",
+          "/app/icons/icon-192.png",
+          "/app/icons/icon-512.png",
+          "/app/icons/icon-180.png",
+          "/app/",
+          "/app/assets/index-3d4ad16f.css",
+          "/app/assets/index-bf59ad9d.js"
+        ]
+      }
+    },
+    "v7_after_upgrade": {
+      "keys": [
+        "qisi-app-v7"
+      ],
+      "entries": {
+        "qisi-app-v7": [
+          "/app/manifest.webmanifest",
+          "/app/icons/icon-192.png",
+          "/app/icons/icon-512.png",
+          "/app/icons/icon-180.png",
+          "/app/",
+          "/app/assets/index-3d4ad16f.css",
+          "/app/assets/index-bf59ad9d.js"
+        ]
+      }
+    }
+  },
+  "sync_runs": [
+    {
+      "第几次": 1,
+      "入队条数": 1,
+      "恢复方式": "取消 Offline（online 事件）",
+      "同步成功条数": 1,
+      "同步失败/保留条数": 0,
+      "事件数": "1 → 2",
+      "duplicate": true
+    },
+    {
+      "第几次": 2,
+      "入队条数": 1,
+      "恢复方式": "点角标手动补发",
+      "同步成功条数": 1,
+      "同步失败/保留条数": 0,
+      "事件数": "2 → 3",
+      "duplicate": true
+    },
+    {
+      "第几次": 3,
+      "入队条数": 1,
+      "恢复方式": "刷新页面（加载时补发）",
+      "同步成功条数": 1,
+      "同步失败/保留条数": 0,
+      "事件数": "3 → 4",
+      "duplicate": true
+    }
+  ],
+  "steps": [
+    {
+      "name": "① SW 注册与激活",
+      "value": {
+        "scope": "http://127.0.0.1:8000/app/",
+        "state": "activated",
+        "controller": true
+      }
+    },
+    {
+      "name": "① qisi-app-v6 缓存清单",
+      "value": {
+        "keys": [
+          "qisi-app-v6"
+        ],
+        "counts": {
+          "qisi-app-v6": 7
+        }
+      }
+    },
+    {
+      "name": "① Manifest",
+      "value": {
+        "name": "启思 · 个人学习智能体",
+        "short_name": "启思",
+        "start_url": "/app/",
+        "scope": "/app/",
+        "display": "standalone",
+        "icons": 4
+      }
+    },
+    {
+      "name": "① API_BASE 规则",
+      "value": {
+        "location.port": "8000",
+        "API_BASE": "''（同源相对路径）"
+      }
+    },
+    {
+      "name": "② 断网刷新壳可用",
+      "value": {
+        "header_含启思": true,
+        "三栏数": 3,
+        "提示条": "⚠ 无法连接后端服务\n，请确认已启动 uvicorn（/api/* 不做缓存，断网时数据不可用；应用壳仍可用）\n重试",
+        "SW接管": true
+      }
+    },
+    {
+      "name": "③ 断网提交答案入队",
+      "value": {
+        "quiz.index": 0,
+        "answer": 1,
+        "队列条数": 1,
+        "队列项": {
+          "client_id": "u_1001_1797601983276_zqzci5",
+          "learner_id": "u_1001",
+          "node_id": "convergence_test",
+          "index": 0,
+          "answer": 1,
+          "ts": 1797601983276,
+          "status": "pending",
+          "attempts": 0
+        },
+        "反馈": "⚠ 已离线保存，联网后自动同步",
+        "角标": "待同步 1 条",
+        "服务端事件数": "0 → 0（未变）"
+      }
+    },
+    {
+      "name": "④ 恢复网络自动同步",
+      "value": {
+        "队列清空": true,
+        "耗时ms": 408,
+        "toast": "离线答案同步：成功 1 条（触发：online 事件）",
+        "事件数": "0 → 1（+1）",
+        "掌握度": 0.454,
+        "去重键": 1
+      }
+    },
+    {
+      "name": "⑤ 同 client_id 幂等重放",
+      "value": {
+        "client_id": "u_1001_1797601983276_zqzci5",
+        "duplicate": true,
+        "事件数": "1 → 1（不增加）",
+        "cached": true
+      }
+    },
+    {
+      "name": "⑥ 同步实测第1次",
+      "value": {
+        "第几次": 1,
+        "入队条数": 1,
+        "恢复方式": "取消 Offline（online 事件）",
+        "同步成功条数": 1,
+        "同步失败/保留条数": 0,
+        "事件数": "1 → 2",
+        "duplicate": true
+      }
+    },
+    {
+      "name": "⑥ 同步实测第2次",
+      "value": {
+        "第几次": 2,
+        "入队条数": 1,
+        "恢复方式": "点角标手动补发",
+        "同步成功条数": 1,
+        "同步失败/保留条数": 0,
+        "事件数": "2 → 3",
+        "duplicate": true
+      }
+    },
+    {
+      "name": "⑥ 同步实测第3次",
+      "value": {
+        "第几次": 3,
+        "入队条数": 1,
+        "恢复方式": "刷新页面（加载时补发）",
+        "同步成功条数": 1,
+        "同步失败/保留条数": 0,
+        "事件数": "3 → 4",
+        "duplicate": true
+      }
+    },
+    {
+      "name": "⑦ 4xx 冲突/失败策略 A",
+      "value": {
+        "请求": "node_id=no_such_node",
+        "status": 404,
+        "detail": "未知知识点",
+        "前端处理": "isRetryable=false → 标 failed 保留，不无限重试"
+      }
+    },
+    {
+      "name": "⑧ 重新构建（CACHE=v7）",
+      "value": {
+        "exit": 0,
+        "out": [
+          "[build] js  = assets/index-bf59ad9d.js 21849 bytes",
+          "[build] css = assets/index-3d4ad16f.css 5128 bytes",
+          "[build] public/sw.js === frontend/sw.js : true"
+        ]
+      }
+    },
+    {
+      "name": "⑧ 升级缓存版本后刷新",
+      "value": {
+        "caches.keys": [
+          "qisi-app-v7"
+        ],
+        "条目数": {
+          "qisi-app-v7": 7
+        },
+        "旧缓存已清": true,
+        "SW": {
+          "scope": "http://127.0.0.1:8000/app/",
+          "state": "activated",
+          "controller": true
+        },
+        "从刷新到新版本耗时ms": 3483,
+        "controllerchange 自动 reload": true,
+        "console": [
+          "[PWA] SW registered, scope = http://127.0.0.1:8000/app/",
+          "[PWA] controllerchange → location.reload()",
+          "[PWA] SW registered, scope = http://127.0.0.1:8000/app/"
+        ]
+      }
+    },
+    {
+      "name": "⑨ 注销 SW 后访问",
+      "value": {
+        "联网功能正常": true,
+        "重新注册": {
+          "scope": "http://127.0.0.1:8000/app/",
+          "state": "activated",
+          "controller": true
+        },
+        "controller": true
+      }
+    }
+  ],
+  "errors": [],
+  "duplicate_client_id": "u_1001_1797601983276_zqzci5",
+  "finished_at": "2026-12-18 21:53:16"
+}
