@@ -1,0 +1,196 @@
+{
+  "prototype/frontend-react/public/sw.js": [
+    [
+      6,
+      "const CACHE = 'qisi-app-v7';"
+    ],
+    [
+      7,
+      "const SHELL = ["
+    ],
+    [
+      15,
+      "self.addEventListener('install', (event) => {"
+    ],
+    [
+      23,
+      "self.addEventListener('activate', (event) => {"
+    ],
+    [
+      31,
+      "self.addEventListener('fetch', (event) => {"
+    ]
+  ],
+  "prototype/frontend-react/src/offlineQueue.js": [
+    [
+      38,
+      "function enqueueAnswer(body, store) {"
+    ],
+    [
+      70,
+      "function isRetryable(err) {"
+    ],
+    [
+      77,
+      "async function flushQueue(post, store) {"
+    ],
+    [
+      96,
+      "if (!isRetryable(err)) {                                      // 4xx →"
+    ],
+    [
+      102,
+      "stat.errors.push({client_id: item.client_id, error: item.error, retrya"
+    ],
+    [
+      126,
+      "enqueueAnswer, markDone, isRetryable, flushQueue, retryFailed, discard"
+    ]
+  ],
+  "prototype/frontend-react/src/App.jsx": [
+    [
+      1,
+      "/* App：三栏布局 + 离线队列接入（App.jsx syncOffline 对应指南 2.5）"
+    ],
+    [
+      14,
+      "apiBase: Q.API_BASE || '', selected: null, lastFeedback: '', queueView"
+    ],
+    [
+      34,
+      "const b = el('badge'); if (b) b.onclick = () => { S.queueView = !S.que"
+    ],
+    [
+      52,
+      "el('quizPanel').querySelectorAll('.opt').forEach((b) => b.onclick = ()"
+    ],
+    [
+      67,
+      "el('queueView').querySelectorAll('[data-retry]').forEach(b => b.onclic"
+    ],
+    [
+      94,
+      "async function submitAnswer(ans) {"
+    ],
+    [
+      105,
+      "const res = OQ.enqueueAnswer(body);"
+    ],
+    [
+      117,
+      "async function syncOffline(trigger) {"
+    ],
+    [
+      121,
+      "const stat = await OQ.flushQueue((path, body) => Q.api(path, 'POST', b"
+    ],
+    [
+      128,
+      "Q.usePwa(() => { S.showInstall = true; renderHeader(); });"
+    ],
+    [
+      141,
+      "window.addEventListener('online', () => { toast('网络已恢复', 'ok'); syncOf"
+    ],
+    [
+      142,
+      "window.addEventListener('storage', (e) => { if (e.key === OQ.QUEUE_KEY"
+    ],
+    [
+      143,
+      "await syncOffline('页面加载补发');"
+    ],
+    [
+      146,
+      "Q.App = {S, BANNER, boot, refresh, syncOffline, submitAnswer, loadQuiz"
+    ],
+    [
+      147,
+      "if (document.readyState === 'loading') document.addEventListener('DOMC"
+    ]
+  ],
+  "prototype/frontend-react/src/api.js": [
+    [
+      1,
+      "/* 统一请求封装：API_BASE、网络重试、错误对象（err.network / err.status） */"
+    ],
+    [
+      5,
+      "root.Qisi = root.Qisi || {}; root.Qisi.api = mod.api; root.Qisi.API_BA"
+    ],
+    [
+      8,
+      "const API_BASE = (typeof location !== 'undefined' && location.port ==="
+    ],
+    [
+      16,
+      "const res = await fetch(API_BASE + path, opts);"
+    ],
+    [
+      32,
+      "return {api, API_BASE};"
+    ]
+  ],
+  "prototype/frontend-react/src/pwa.js": [
+    [
+      1,
+      "/* usePwa()：注册 SW、controllerchange 自动刷新、beforeinstallprompt、独立窗口检测、sho"
+    ],
+    [
+      9,
+      "function usePwa(onInstallReady) {"
+    ],
+    [
+      16,
+      "navigator.serviceWorker.addEventListener('controllerchange', () => {"
+    ],
+    [
+      19,
+      "console.log('[PWA] controllerchange → location.reload()');"
+    ],
+    [
+      23,
+      "window.addEventListener('beforeinstallprompt', (e) => {"
+    ],
+    [
+      28,
+      "window.addEventListener('appinstalled', () => { Q.installed = true; })"
+    ],
+    [
+      43,
+      "Q.usePwa = usePwa; Q.installApp = install; Q.isStandalone = standalone"
+    ]
+  ],
+  "prototype/backend/main.py": [
+    [
+      17,
+      "class AnswerReq(BaseModel):"
+    ],
+    [
+      43,
+      "@app.post(\"/api/answer\")"
+    ],
+    [
+      56,
+      "return {\"client_id\": client_id, \"cached\": o.store.get_dedup(client_id)"
+    ],
+    [
+      59,
+      "@app.post(\"/api/reset\")"
+    ]
+  ],
+  "prototype/backend/orchestrator.py": [
+    [
+      71,
+      "def submit_answer(self, req):"
+    ],
+    [
+      76,
+      "cached = self.store.get_dedup(cid)"
+    ],
+    [
+      83,
+      "self.store.set_dedup(cid, result[\"body\"])"
+    ]
+  ]
+}
