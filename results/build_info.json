@@ -1,0 +1,19 @@
+{
+  "built_at": "2026-12-18T13:53:11.105Z",
+  "cache": "qisi-app-v7",
+  "js": "assets/index-bf59ad9d.js",
+  "css": "assets/index-3d4ad16f.css",
+  "js_bytes": 21849,
+  "css_bytes": 5128,
+  "public_sw_equals_out_sw": true,
+  "files": [
+    "api.js",
+    "pwa.js",
+    "offlineQueue.js",
+    "components/Header.jsx",
+    "components/PathPanel.jsx",
+    "components/QuizPanel.jsx",
+    "components/ReportPanel.jsx",
+    "App.jsx"
+  ]
+}
