@@ -1,0 +1,38 @@
+{
+  "subject": "高等数学 · 无穷级数",
+  "nodes": [
+    {"id": "series_intro", "name": "级数的基本概念与部分和", "requires": [], "summary": "把无穷项相加定义为部分和数列的极限，极限存在才称收敛。", "items": [
+      {"stem": "级数收敛的定义是？", "options": ["通项趋于 0", "部分和数列存在有限极限", "部分和有界", "项数有限"], "correct": 1},
+      {"stem": "若级数收敛，其通项必须满足？", "options": ["趋于 0", "恒为 0", "单调递增", "大于 1"], "correct": 0}
+    ]},
+    {"id": "geometric_series", "name": "等比级数", "requires": ["series_intro"], "summary": "|q|<1 时收敛于 a/(1-q)，|q|≥1 时发散。", "items": [
+      {"stem": "等比级数 sum(q^n) 收敛的条件是？", "options": ["q>0", "|q|<1", "q<1", "q≠1"], "correct": 1},
+      {"stem": "sum_{n=0}^{∞}(1/2)^n 的和是？", "options": ["1", "2", "1/2", "发散"], "correct": 1}
+    ]},
+    {"id": "p_series", "name": "p 级数与调和级数", "requires": ["series_intro"], "summary": "sum(1/n^p) 在 p>1 收敛；p=1 的调和级数发散，说明通项趋零不是充分条件。", "items": [
+      {"stem": "p 级数 sum(1/n^p) 收敛当且仅当？", "options": ["p>0", "p≥1", "p>1", "p<1"], "correct": 2},
+      {"stem": "调和级数 sum(1/n) 的敛散性是？", "options": ["收敛", "发散", "条件收敛", "无法判断"], "correct": 1}
+    ]},
+    {"id": "convergence_test", "name": "正项级数审敛法", "requires": ["p_series", "geometric_series"], "summary": "比较判别法、比值判别法、根值判别法与积分判别法。", "items": [
+      {"stem": "比值判别法中 lim(a_{n+1}/a_n)=L，L<1 时？", "options": ["发散", "收敛", "需进一步判断", "条件收敛"], "correct": 1},
+      {"stem": "比较判别法常用来与哪个级数作比较？", "options": ["调和级数", "p 级数", "交错级数", "幂级数"], "correct": 1},
+      {"stem": "若 lim(a_{n+1}/a_n)=1，比值判别法？", "options": ["判收敛", "判发散", "失效需换方法", "判条件收敛"], "correct": 2}
+    ]},
+    {"id": "alternating_series", "name": "交错级数与莱布尼茨判别法", "requires": ["convergence_test"], "summary": "通项单调递减趋于 0 的交错级数收敛。", "items": [
+      {"stem": "莱布尼茨判别法要求通项？", "options": ["单调递增且趋零", "单调递减且趋于 0", "有界即可", "恒正"], "correct": 1},
+      {"stem": "sum(-1)^{n-1}/n 是？", "options": ["发散", "绝对收敛", "条件收敛", "无法判断"], "correct": 2}
+    ]},
+    {"id": "absolute_convergence", "name": "绝对收敛与条件收敛", "requires": ["alternating_series"], "summary": "sum|a_n| 收敛称绝对收敛；原级数收敛但绝对值级数发散称条件收敛。", "items": [
+      {"stem": "条件收敛的含义是？", "options": ["sum|a_n| 收敛", "原级数收敛但 sum|a_n| 发散", "两项都发散", "部分和有界"], "correct": 1},
+      {"stem": "绝对收敛级数重排后？", "options": ["和不变", "一定发散", "可收敛到任意值", "和变号"], "correct": 0}
+    ]},
+    {"id": "power_series", "name": "幂级数与收敛半径", "requires": ["absolute_convergence"], "summary": "用比值法求收敛半径 R，端点需单独判断。", "items": [
+      {"stem": "幂级数的收敛域一般是？", "options": ["整个实轴", "以 0 为中心的区间（端点另判）", "仅单点", "空集"], "correct": 1},
+      {"stem": "求收敛半径常用的方法是？", "options": ["比较法", "比值法/根值法", "莱布尼茨法", "积分判别法"], "correct": 1}
+    ]},
+    {"id": "taylor_series", "name": "泰勒展开", "requires": ["power_series"], "summary": "在收敛域内用多项式逼近函数，余项决定逼近精度。", "items": [
+      {"stem": "e^x 在 0 处的泰勒展开是？", "options": ["sum x^n/n!", "sum x^n", "sum (-1)^n x^n", "sum x^{2n}/(2n)!"], "correct": 0},
+      {"stem": "泰勒公式的余项用于衡量？", "options": ["收敛半径", "逼近误差", "通项极限", "部分和"], "correct": 1}
+    ]}
+  ]
+}
