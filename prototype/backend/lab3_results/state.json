@@ -1,0 +1,173 @@
+{
+ "events": [
+  {
+   "learner_id": "u_1001",
+   "node_id": "convergence_test",
+   "index": 0,
+   "answer": 1,
+   "correct": true,
+   "ts": 1797601984654,
+   "mastery_before": 0.3,
+   "mastery_after": 0.45399999999999996,
+   "client_id": "u_1001_1797601983276_zqzci5"
+  },
+  {
+   "learner_id": "u_1001",
+   "node_id": "convergence_test",
+   "index": 1,
+   "answer": 1,
+   "correct": true,
+   "ts": 1797601987141,
+   "mastery_before": 0.454,
+   "mastery_after": 0.57412,
+   "client_id": "u_1001_1797601986542_et4j98"
+  },
+  {
+   "learner_id": "u_1001",
+   "node_id": "convergence_test",
+   "index": 1,
+   "answer": 1,
+   "correct": true,
+   "ts": 1797601988889,
+   "mastery_before": 0.5741,
+   "mastery_after": 0.667798,
+   "client_id": "u_1001_1797601988292_nrshcm"
+  },
+  {
+   "learner_id": "u_1001",
+   "node_id": "convergence_test",
+   "index": 2,
+   "answer": 1,
+   "correct": false,
+   "ts": 1797601990644,
+   "mastery_before": 0.6678,
+   "mastery_after": 0.6077999999999999,
+   "client_id": "u_1001_1797601990042_kwdv8x"
+  },
+  {
+   "learner_id": "u_1001",
+   "node_id": "convergence_test",
+   "index": 1,
+   "answer": 1,
+   "correct": true,
+   "ts": 1797602269983,
+   "mastery_before": 0.6078,
+   "mastery_after": 0.694084,
+   "client_id": "u_1001_1797602267766_i58alb"
+  }
+ ],
+ "answer_dedup": {
+  "u_1001_1797601983276_zqzci5": {
+   "ok": true,
+   "correct": true,
+   "duplicate": false,
+   "mastery_before": 0.3,
+   "mastery_after": 0.454,
+   "node_events": 1,
+   "event": {
+    "learner_id": "u_1001",
+    "node_id": "convergence_test",
+    "index": 0,
+    "answer": 1,
+    "correct": true,
+    "ts": 1797601984654,
+    "mastery_before": 0.3,
+    "mastery_after": 0.45399999999999996,
+    "client_id": "u_1001_1797601983276_zqzci5"
+   }
+  },
+  "u_1001_1797601986542_et4j98": {
+   "ok": true,
+   "correct": true,
+   "duplicate": false,
+   "mastery_before": 0.454,
+   "mastery_after": 0.5741,
+   "node_events": 2,
+   "event": {
+    "learner_id": "u_1001",
+    "node_id": "convergence_test",
+    "index": 1,
+    "answer": 1,
+    "correct": true,
+    "ts": 1797601987141,
+    "mastery_before": 0.454,
+    "mastery_after": 0.57412,
+    "client_id": "u_1001_1797601986542_et4j98"
+   }
+  },
+  "u_1001_1797601988292_nrshcm": {
+   "ok": true,
+   "correct": true,
+   "duplicate": false,
+   "mastery_before": 0.5741,
+   "mastery_after": 0.6678,
+   "node_events": 3,
+   "event": {
+    "learner_id": "u_1001",
+    "node_id": "convergence_test",
+    "index": 1,
+    "answer": 1,
+    "correct": true,
+    "ts": 1797601988889,
+    "mastery_before": 0.5741,
+    "mastery_after": 0.667798,
+    "client_id": "u_1001_1797601988292_nrshcm"
+   }
+  },
+  "u_1001_1797601990042_kwdv8x": {
+   "ok": true,
+   "correct": false,
+   "duplicate": false,
+   "mastery_before": 0.6678,
+   "mastery_after": 0.6078,
+   "node_events": 4,
+   "event": {
+    "learner_id": "u_1001",
+    "node_id": "convergence_test",
+    "index": 2,
+    "answer": 1,
+    "correct": false,
+    "ts": 1797601990644,
+    "mastery_before": 0.6678,
+    "mastery_after": 0.6077999999999999,
+    "client_id": "u_1001_1797601990042_kwdv8x"
+   }
+  },
+  "u_1001_1797602267766_i58alb": {
+   "ok": true,
+   "correct": true,
+   "duplicate": false,
+   "mastery_before": 0.6078,
+   "mastery_after": 0.6941,
+   "node_events": 5,
+   "event": {
+    "learner_id": "u_1001",
+    "node_id": "convergence_test",
+    "index": 1,
+    "answer": 1,
+    "correct": true,
+    "ts": 1797602269983,
+    "mastery_before": 0.6078,
+    "mastery_after": 0.694084,
+    "client_id": "u_1001_1797602267766_i58alb"
+   }
+  }
+ },
+ "mastery": {
+  "u_1001:convergence_test": 0.6941
+ },
+ "fsrs": {
+  "u_1001:convergence_test": {
+   "due_ts": 1797861469983,
+   "stability": 0.694
+  }
+ },
+ "wrongbook": [
+  {
+   "learner_id": "u_1001",
+   "node_id": "convergence_test",
+   "ts": 1797601990644
+  }
+ ],
+ "cards": []
+}
