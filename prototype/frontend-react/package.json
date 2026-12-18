@@ -1,0 +1,12 @@
+{
+  "name": "qisi-lab3-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "启思 · 实验三 APP/PWA：Manifest + Service Worker + 离线答题队列 + client_id 幂等同步",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test_offline_queue.mjs",
+    "e2e": "node scripts/e2e_lab3_pwa.mjs"
+  }
+}
